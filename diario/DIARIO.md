@@ -61,3 +61,29 @@ Quem não registra o erro, repete o erro.
 
 **Revisão da SPEC:**
 - A crítica apontou mensagens vagas em CA-3/CA-6 e detalhes insuficientes em CA-5; a SPEC foi ajustada com mensagens literais, estado da reserva e exemplo de reutilização do mesmo horário. Nota registrada: 9/10. A SPEC segue em revisão até a aprovação final do grupo.
+
+---
+
+## Entrada 3 · Aula 3 · 2026-11-28
+
+**Prompts reescritos para registrar o fluxo (não são transcrições literais):**
+1. “Vamos fazer o Lab 3. Leia as instruções do projeto e a SPEC-001; resuma o objetivo e proponha os próximos passos, sem editar arquivos ainda.”
+2. “Para o CA-2, planeje testes para sobreposição parcial, reserva contida, horários encostados e mesma faixa em outra sala. Escreva os testes primeiro e mostre quais falham antes de implementar.”
+3. “Implemente o mínimo para passar os testes, rode a suíte completa e mostre o diff. Depois confira o pre-commit e registre no diário qualquer erro encontrado durante o processo.”
+
+**3 acertos do agente:**
+- Cobriu conflito parcial e contido, além das bordas de horário encostado e sala diferente.
+- Implementou a regra de conflito na camada de negócio, sem colocar regra em `src/app.js`.
+- Corrigiu o fixture para comparar instantes equivalentes em UTC e `-03:00`; os quatro testes de regra passaram.
+
+**Erros do agente (pelo menos 1, com evidência):**
+- O primeiro fixture de reserva existente usava `14:00Z–16:00Z`, enquanto os pedidos estavam em `-03:00` (17:00Z em diante). Os testes não representavam sobreposição real e passaram sem implementação. Corrigimos o fixture para `17:00Z–19:00Z`. Evidência: o teste correto deve comparar o mesmo instante, independentemente do fuso escrito.
+
+**O que nós decidimos (e o agente não podia decidir):**
+- O CA-2 aplica-se somente à mesma sala; intervalos encostados são permitidos, conforme a SPEC.
+
+**Custo e tempo:** não medidos nesta interface.
+
+**O que faríamos diferente:**
+- Conferir os instantes UTC dos dados de teste antes de interpretar um teste verde ou vermelho.
+- Na demonstração do bug proposital, identificar qual lado da comparação representa o horário encostado: a primeira troca para `<=` não quebrou a borda; trocar `>` por `>=` fez somente o teste de horário encostado falhar (`409` em vez de `201`). A comparação correta foi restaurada.
