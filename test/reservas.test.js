@@ -35,5 +35,16 @@ test('fim antes do início devolve 400', () => {
   assert.equal(r.status, 400);
 });
 
-// Lab 1: escreva aqui o teste do CA-3 ANTES de mexer em src/reservas.js.
+test('CA-3: reserva que começa no passado devolve 400', () => {
+  const r = criarReserva([], pedido({ inicio: '2026-12-01T07:59:59.999-03:00' }), AGORA);
+  assert.equal(r.status, 400);
+  assert.equal(r.erro, 'A reserva não pode começar no passado');
+});
+
+test('CA-3: reserva que começa exatamente agora é aceita', () => {
+  const r = criarReserva([], pedido({ inicio: AGORA.toISOString() }), AGORA);
+  assert.equal(r.status, 201);
+  assert.equal(r.reserva.inicio, AGORA.toISOString());
+});
+
 // Lab 3: escreva aqui os testes do CA-2 ANTES de mexer em src/reservas.js.
