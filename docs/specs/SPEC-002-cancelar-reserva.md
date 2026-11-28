@@ -1,6 +1,6 @@
 # SPEC-002 · Cancelar reserva
 
-- **Situação:** em revisão · decisões centrais aprovadas pelo grupo
+- **Situação:** em revisão · plano do Lab 4 aprovado
 - **Dono:** grupo do projeto
 
 ## Problema

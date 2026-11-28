@@ -1,0 +1,36 @@
+# Fluxo da mini-fábrica do grupo para implementar a SPEC-002.
+# Inspirado no ciclo agêntico (ADLC) da Factory 2.0: cada etapa tem quem faz, o que entrega e o portão de saída.
+fluxo: mini-fabrica
+versao: 1.0.0
+etapas:
+  - id: intencao
+    quem: pessoa
+    entrega: SPEC-002 preparada para implementação (docs/specs/SPEC-002-cancelar-reserva.md)
+    portao: uma pessoa do grupo aprova escopo, critérios e decisões de identidade simulada
+
+  - id: contrato
+    quem: agente planejador        # .claude/agents/planejador.md
+    entrega: perguntas, plano por critério e ordem dos passos
+    portao: uma pessoa responde as perguntas e aprova o plano      # portão humano
+
+  - id: construcao
+    quem: agente construtor        # .claude/agents/construtor.md
+    entrega: testes dos CA-1 a CA-7, falha observada antes do código, cancelamento implementado e npm test verde
+    portao: npm test verde e hook de segredo sem bloqueio
+
+  - id: revisao
+    quem: agente revisor           # .claude/agents/revisor.md, contexto separado do construtor
+    entrega: APROVADO ou BLOQUEADO com a tabela critério x teste
+    portao: APROVADO e uma pessoa do grupo confere o diff; se BLOQUEADO, volta para construcao
+
+  - id: pr
+    quem: sistema                  # GitHub Actions: ci.yml e revisao-ia.yml
+    entrega: PR com CI verde e comentário da revisão por IA
+    portao: CI verde e uma pessoa do grupo aprova o PR             # portão humano
+
+  - id: licoes
+    quem: pessoa
+    entrega: três falhas reais registradas em docs/licoes/L-01 a L-03
+    portao: pelo menos uma lição vira regra no construtor.md ou neste fluxo
+
+# Regra de ouro: quando o agente precisar de uma pessoa, ele para e diz QUEM, O QUÊ e POR QUÊ.

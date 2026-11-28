@@ -87,3 +87,28 @@ Quem não registra o erro, repete o erro.
 **O que faríamos diferente:**
 - Conferir os instantes UTC dos dados de teste antes de interpretar um teste verde ou vermelho.
 - Na demonstração do bug proposital, identificar qual lado da comparação representa o horário encostado: a primeira troca para `<=` não quebrou a borda; trocar `>` por `>=` fez somente o teste de horário encostado falhar (`409` em vez de `201`). A comparação correta foi restaurada.
+
+---
+
+## Entrada 4 · Aula 4 · 2026-11-28
+
+**Prompts reescritos para registrar o fluxo (não são transcrições literais):**
+1. “Leia o fluxo da mini-fábrica e explique as etapas, as entregas e os portões humanos.”
+2. “Planeje a implementação da SPEC-002 critério por critério, listando testes e arquivos. Não escreva código e aguarde aprovação.”
+3. “Implemente o plano aprovado com testes antes do código, rode a suíte e prepare a revisão contra a SPEC.”
+
+**3 acertos do agente:**
+- Planejou os sete critérios da SPEC e aguardou aprovação humana antes de implementar.
+- Escreveu primeiro testes de integração para sucesso, permissão, histórico, liberação do horário, id inexistente e repetição.
+- Separou regra de negócio em `src/reservas.js` da rota HTTP em `src/app.js` e validou o fluxo com a suíte.
+
+**Erros do agente (pelo menos 1, com evidência):**
+- Na implementação inicial dos testes do Lab 3, o fixture de horário usava instantes UTC que não se sobrepunham aos pedidos em `-03:00`; a lição L-01 registra o caso e a regra foi incluída no construtor.
+
+**O que nós decidimos (e o agente não podia decidir):**
+- A pessoa aprovou o plano do Lab 4; a SPEC-002 define criador ou secretaria como autorizados e usa `solicitante` como identidade didática.
+
+**Custo e tempo:** não medidos nesta interface.
+
+**O que faríamos diferente:**
+- Fazer revisão final em contexto limpo por outra pessoa/agente e registrar custo e duração durante o laboratório.

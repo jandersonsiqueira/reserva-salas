@@ -27,7 +27,7 @@ export function criarReserva(reservas, pedido, agora = new Date()) {
   if (inicio < agora) return { status: 400, erro: 'A reserva não pode começar no passado' };
 
   const conflito = reservas.some((existente) => {
-    if (existente.sala !== pedido.sala) return false;
+    if (existente.status === 'cancelada' || existente.sala !== pedido.sala) return false;
     return new Date(existente.inicio) < fim && new Date(existente.fim) > inicio;
   });
   if (conflito) return { status: 409, erro: 'Conflito de horário: esta sala já está reservada nesse intervalo' };
@@ -38,6 +38,21 @@ export function criarReserva(reservas, pedido, agora = new Date()) {
     inicio: inicio.toISOString(),
     fim: fim.toISOString(),
     responsavel: pedido.responsavel,
+    status: 'ativa',
   };
   return { status: 201, reserva };
+}
+
+/**
+ * Cancela uma reserva conforme a SPEC-002.
+ * Retorna uma cópia atualizada para manter a regra independente da camada HTTP.
+ */
+export function cancelarReserva(reservas, id, solicitante) {
+  const reserva = reservas.find((item) => item.id === id);
+  if (!reserva) return { status: 404, erro: 'Reserva não encontrada' };
+  if (reserva.status === 'cancelada') return { status: 409, erro: 'Reserva já está cancelada' };
+  if (solicitante !== 'secretaria' && solicitante !== reserva.responsavel) {
+    return { status: 403, erro: 'Sem permissão para cancelar esta reserva' };
+  }
+  return { status: 200, reserva: { ...reserva, status: 'cancelada' } };
 }
