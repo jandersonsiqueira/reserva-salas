@@ -27,6 +27,9 @@ Especificações em `docs/specs/`. **Nenhum código sem SPEC; nenhum critério s
 4. Implemente o mínimo para passar. Rode `npm test` inteiro.
 5. Mostre o diff e explique as decisões em português.
 
+## Convenções do grupo
+- Mensagens de erro dizem o que aconteceu e como corrigir, em linguagem direta e acionável.
+
 ## Nunca faça
 - Alterar ou apagar um teste para ele passar. Se o teste parece errado, pare e pergunte.
 - Instalar dependência sem pedir.

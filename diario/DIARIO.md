@@ -32,3 +32,32 @@ Quem não registra o erro, repete o erro.
 
 **O que faríamos diferente:**
 - Pedir desde o começo o fluxo completo do laboratório e usar uma segunda pessoa ou sessão para revisar o diff às cegas. Registrar custo e duração durante o lab.
+
+---
+
+## Entrada 2 · Aula 2 · 2026-11-28
+
+**Prompts reescritos para registrar o fluxo (não são transcrições literais):**
+1. “Use o modelo do projeto para estruturar a SPEC-002 de cancelamento. Não implemente código.”
+2. “Aplique o checklist de `.claude/commands/revisar-spec.md` à SPEC-002 e aponte lacunas sem editar arquivos.”
+3. “Liste as decisões que o grupo precisa tomar para que os critérios tenham resultados observáveis e possam virar testes.”
+
+**3 acertos do agente:**
+- Manteve o Lab 2 no escopo de especificação e não implementou código.
+- Incorporou as decisões do grupo: criador ou secretaria cancela, histórico preservado, horário liberado imediatamente, sucesso `200`, inexistente `404` e repetição `409`.
+- Apontou que autorização sem mecanismo de identidade torna os critérios incompletos para implementação.
+
+**Erros do agente (pelo menos 1, com evidência):**
+- A primeira versão dos critérios usava frases como “resultado definido pelo grupo”, sem resultado observável. A crítica identificou a lacuna e o rascunho foi reescrito.
+
+**O que nós decidimos (e o agente não podia decidir):**
+- O grupo definiu quem pode cancelar, como tratar histórico e a disponibilidade do horário, além das respostas HTTP de sucesso, inexistência e repetição.
+
+**Custo e tempo:** não medidos nesta interface.
+
+**O que faríamos diferente:**
+- Definir identidade/permissões e rota junto com os demais resultados observáveis antes de pedir a crítica final.
+- Após a crítica, fixar literalmente as mensagens HTTP e atualizar o status da SPEC para “em revisão” até completar essa checagem.
+
+**Revisão da SPEC:**
+- A crítica apontou mensagens vagas em CA-3/CA-6 e detalhes insuficientes em CA-5; a SPEC foi ajustada com mensagens literais, estado da reserva e exemplo de reutilização do mesmo horário. Nota registrada: 9/10. A SPEC segue em revisão até a aprovação final do grupo.
