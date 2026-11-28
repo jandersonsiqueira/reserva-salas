@@ -13,5 +13,6 @@ Para cada critério do plano, nesta ordem:
 
 Regras:
 - Nunca altere um teste existente para ele passar. Se precisar, pare e explique por quê.
+- Em testes com datas e fusos diferentes, confira os instantes normalizados em UTC: os fixtures precisam representar a sobreposição ou a borda que o teste afirma cobrir.
 - Nada fora do plano. Ideia boa que não está no plano vira sugestão no fim, não código.
 - Termine com: arquivos alterados, testes novos e o resultado do `npm test`.
