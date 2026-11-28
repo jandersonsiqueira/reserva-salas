@@ -10,6 +10,7 @@ description: Como escrever testes neste projeto (node:test, um teste por critér
 - Regra de negócio se testa direto em `src/reservas.js`, sem subir servidor. Rota HTTP se testa em `test/app.test.js`.
 - Nunca use o relógio real: passe `agora` como parâmetro (ex.: `new Date('2026-12-01T08:00:00-03:00')`).
 - Teste o caso de borda junto: horário encostado (16h–18h depois de 14h–16h) não é conflito.
+- Para mensagens de erro, descreva primeiro o que aconteceu e depois como corrigir; prefira texto direto e acionável.
 
 ## Modelo
 ```js
@@ -32,3 +33,6 @@ test('CA-n: <o que o critério garante>', () => {
 ## Antes de entregar
 1. Rode `npm test` e confirme que o teste novo **falhou** antes do código.
 2. Confira que nenhum teste antigo mudou.
+
+## Exemplo de mensagem de erro
+`A reserva não pode começar no passado. Informe um horário atual ou futuro.`

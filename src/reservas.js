@@ -24,8 +24,13 @@ export function criarReserva(reservas, pedido, agora = new Date()) {
   }
   if (fim <= inicio) return { status: 400, erro: 'O fim precisa ser depois do início' };
 
-  // TODO CA-3 (SPEC-001): reserva que começa no passado é recusada com 400. (Lab 1)
-  // TODO CA-2 (SPEC-001): conflito de horário na mesma sala é recusado com 409. (Lab 3, teste antes!)
+  if (inicio < agora) return { status: 400, erro: 'A reserva não pode começar no passado' };
+
+  const conflito = reservas.some((existente) => {
+    if (existente.sala !== pedido.sala) return false;
+    return new Date(existente.inicio) < fim && new Date(existente.fim) > inicio;
+  });
+  if (conflito) return { status: 409, erro: 'Conflito de horário: esta sala já está reservada nesse intervalo' };
 
   const reserva = {
     id: reservas.length + 1,
